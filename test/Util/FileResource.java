@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.Charset;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.junit.rules.ExternalResource;
@@ -18,17 +19,17 @@ public class FileResource extends ExternalResource
         this.path = path;
     }
     
-    public Stream<String> getContent() throws IOException
+    public String[] getContent() throws IOException
     {
         return getContent("utf-8");
     }
 
-    public Stream<String> getContent(String charSet) throws IOException
+    public String[] getContent(String charSet) throws IOException
     {
         try(var isr = new InputStreamReader(stream, Charset.forName(charSet));
             var br = new BufferedReader(isr))
         {
-            return br.lines();
+            return br.lines().toArray(size -> new String[size]);
         }
     }
 
