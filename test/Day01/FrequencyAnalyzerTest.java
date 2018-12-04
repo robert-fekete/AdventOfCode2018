@@ -7,7 +7,6 @@ package Day01;
 
 import Util.FileResource;
 import java.io.IOException;
-import java.util.stream.Stream;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.Rule;
@@ -118,6 +117,6 @@ public class FrequencyAnalyzerTest {
         var result = solver.Second(input.getContent());
         
         System.out.println(result);
-        //Assert.assertEquals(590, result);
+        Assert.assertEquals(83445, result);
     }  
 }
