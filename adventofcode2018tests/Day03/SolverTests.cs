@@ -57,10 +57,10 @@ namespace adventofcode2018tests.Day03
         }
 
         [TestMethod]
-        [DeploymentItem(".\\Day03\\input.txt")]
+        [DeploymentItem("Day03\\input.txt", "Day03")]
         public void TestFirstInput()
         {
-            var input = File.ReadAllLines("input.txt");
+            var input = File.ReadAllLines("Day03\\input.txt");
 
             var solver = new Solver();
             var result = solver.First(input);
@@ -84,10 +84,10 @@ namespace adventofcode2018tests.Day03
         }
 
         [TestMethod]
-        [DeploymentItem(".\\Day03\\input.txt")]
+        [DeploymentItem("Day03\\input.txt", "Day03")]
         public void TestSecondInput()
         {
-            var input = File.ReadAllLines("input.txt");
+            var input = File.ReadAllLines("Day03\\input.txt");
 
             var solver = new Solver();
             var result = solver.Second(input);
