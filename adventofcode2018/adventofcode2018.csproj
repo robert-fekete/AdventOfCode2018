@@ -52,6 +52,11 @@
     <Compile Include="Day03\OverlapTracker.cs" />
     <Compile Include="Day03\Point.cs" />
     <Compile Include="Day03\Solver.cs" />
+    <Compile Include="Day04\Guard.cs" />
+    <Compile Include="Day04\GuardCollection.cs" />
+    <Compile Include="Day04\GuardsParser.cs" />
+    <Compile Include="Day04\SleepingSpan.cs" />
+    <Compile Include="Day04\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
