@@ -17,9 +17,26 @@ namespace adventofcode2018.Day03
             return tracker.Size;
         }
 
+        public int Second(IEnumerable<string> input)
+        {
+            var tracker = new OverlapTracker();
+
+            foreach (var line in input)
+            {
+                var area = ParseArea(line);
+                tracker.AddArea(area);
+            }
+
+            var uniqueArea = tracker.GetUniqueArea();
+
+            return uniqueArea.Id;
+        }
+
         private static Area ParseArea(string line)
         {
             var parts = line.Split(' ');
+
+            var id = int.Parse(parts[0].Trim('#'));
 
             var topLeft = parts[2].Trim(' ', ':');
             var topLeftParts = topLeft.Split(',');
@@ -31,7 +48,7 @@ namespace adventofcode2018.Day03
             int width = int.Parse(sizeParts[0]);
             int height = int.Parse(sizeParts[1]);
 
-            return new Area(x, y, width, height);
+            return new Area(id, x, y, width, height);
         }
     }
 }

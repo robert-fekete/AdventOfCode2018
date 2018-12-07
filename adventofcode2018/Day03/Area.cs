@@ -3,16 +3,22 @@ using System.Collections.Generic;
 
 namespace adventofcode2018.Day03
 {
-    internal class Area
+    internal class Area : IEquatable<Area>
     {
-        public Area(int x, int y, int width, int height)
+        internal Area(int x, int y, int width, int height) :
+            this(0, x, y, width, height)
+        { }
+
+        public Area(int id, int x, int y, int width, int height)
         {
+            Id = id;
             X = x;
             Y = y;
             Width = width;
             Height = height;
         }
 
+        public int Id { get; }
         public int X { get; }
         public int Y { get; }
         public int Width { get; }
@@ -51,6 +57,21 @@ namespace adventofcode2018.Day03
             var result = (a1 <= b1 && a2 > b1) ||
                 (a2 >= b2 && a1 < b2);
             return result;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Area);
+        }
+
+        public bool Equals(Area other)
+        {
+            return other != null &&
+                   Id == other.Id &&
+                   X == other.X &&
+                   Y == other.Y &&
+                   Width == other.Width &&
+                   Height == other.Height;
         }
     }
 }

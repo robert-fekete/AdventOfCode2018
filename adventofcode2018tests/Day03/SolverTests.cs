@@ -67,5 +67,32 @@ namespace adventofcode2018tests.Day03
 
             Assert.AreEqual(101565, result);
         }
+
+        [TestMethod]
+        public void TestSecondExample()
+        {
+            var input = @"#1 @ 1,3: 4x4
+                        #2 @ 3,1: 4x4
+                        #3 @ 5,5: 2x2".Split('\n')
+                        .Select(l => l.Trim());
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Console.WriteLine(Environment.CurrentDirectory);
+            Assert.AreEqual(3, result);
+        }
+
+        [TestMethod]
+        [DeploymentItem(".\\Day03\\input.txt")]
+        public void TestSecondInput()
+        {
+            var input = File.ReadAllLines("input.txt");
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Assert.AreEqual(656, result);
+        }
     }
 }

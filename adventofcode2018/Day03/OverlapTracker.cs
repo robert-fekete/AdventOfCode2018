@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace adventofcode2018.Day03
 {
@@ -23,5 +24,18 @@ namespace adventofcode2018.Day03
         }
 
         public int Size => overlap.Count;
+
+        internal Area GetUniqueArea()
+        {
+            foreach (var area1 in areas)
+            {
+                if (areas.All(area2 => area1.Equals(area2) || 
+                        !area1.HasOverlap(area2))){
+                    return area1;
+                }
+            }
+
+            throw new Exception("Couldn't find non-overlapping area");
+        }
     }
 }
