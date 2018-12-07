@@ -57,6 +57,8 @@
     <Compile Include="Day04\GuardsParser.cs" />
     <Compile Include="Day04\SleepingSpan.cs" />
     <Compile Include="Day04\Solver.cs" />
+    <Compile Include="Day05\Polymer.cs" />
+    <Compile Include="Day05\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
