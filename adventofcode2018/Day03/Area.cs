@@ -19,10 +19,10 @@ namespace adventofcode2018.Day03
         }
 
         public int Id { get; }
-        public int X { get; }
-        public int Y { get; }
-        public int Width { get; }
-        public int Height { get; }
+        private int X { get; }
+        private int Y { get; }
+        private int Width { get; }
+        private int Height { get; }
 
         public bool HasOverlap(Area other)
         {
