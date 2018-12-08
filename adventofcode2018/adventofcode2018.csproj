@@ -64,6 +64,11 @@
     <Compile Include="Day06\AreaMap.cs" />
     <Compile Include="Day06\ImageGenerator.cs" />
     <Compile Include="Day06\Solver.cs" />
+    <Compile Include="Day07\Graph.cs" />
+    <Compile Include="Day07\GraphParser.cs" />
+    <Compile Include="Day07\Scheduler.cs" />
+    <Compile Include="Day07\Solver.cs" />
+    <Compile Include="Day07\TopologicalSorter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
