@@ -60,7 +60,10 @@
     <Compile Include="Day04\Solver.cs" />
     <Compile Include="Day05\Polymer.cs" />
     <Compile Include="Day05\Solver.cs" />
+    <Compile Include="Day06\AreaFinder.cs" />
+    <Compile Include="Day06\AreaMap.cs" />
     <Compile Include="Day06\ImageGenerator.cs" />
+    <Compile Include="Day06\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
