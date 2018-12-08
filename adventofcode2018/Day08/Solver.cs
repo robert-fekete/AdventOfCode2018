@@ -10,7 +10,7 @@ namespace adventofcode2018.Day08
             var licenseData = input.Split(' ').Select(d => int.Parse(d)).ToList();
             var license = new LicenseFile(licenseData);
 
-            return license.GetMetaDataSum();
+            return license.GetMetadataSum();
         }
 
         public int Second(string input)
@@ -18,7 +18,7 @@ namespace adventofcode2018.Day08
             var licenseData = input.Split(' ').Select(d => int.Parse(d)).ToList();
             var license = new LicenseFile(licenseData);
 
-            return license.GetValues();
+            return license.GetRootValue();
         }
     }
 }

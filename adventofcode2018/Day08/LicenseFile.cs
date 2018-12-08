@@ -13,14 +13,14 @@ namespace adventofcode2018.Day08
             this.license = license;
         }
 
-        public int GetMetaDataSum()
+        public int GetMetadataSum()
         {
             iter = 0;
 
-            return GetChildMetadataSum();
+            return GetMetadataSumRecursive();
         }
 
-        private int GetChildMetadataSum()
+        private int GetMetadataSumRecursive()
         {
             int sum = 0;
 
@@ -29,7 +29,7 @@ namespace adventofcode2018.Day08
 
             for (int i = 0; i < numberOfChildren; i++)
             {
-                sum += GetChildMetadataSum();
+                sum += GetMetadataSumRecursive();
             }
 
             for (int i = 0; i < numberOfMetadata; i++)
@@ -40,14 +40,14 @@ namespace adventofcode2018.Day08
             return sum;
         }
 
-        public int GetValues()
+        public int GetRootValue()
         {
             iter = 0;
 
-            return GetChildValues();
+            return GetValuesRecursive();
         }
 
-        private int GetChildValues()
+        private int GetValuesRecursive()
         {
             int sum = 0;
 
@@ -57,7 +57,7 @@ namespace adventofcode2018.Day08
             var childValues = new List<int>();
             for (int i = 0; i < numberOfChildren; i++)
             {
-                childValues.Add(GetChildValues());
+                childValues.Add(GetValuesRecursive());
             }
 
             if (numberOfChildren == 0)
