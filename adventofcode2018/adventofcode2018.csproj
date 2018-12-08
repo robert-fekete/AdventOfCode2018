@@ -69,6 +69,8 @@
     <Compile Include="Day07\Scheduler.cs" />
     <Compile Include="Day07\Solver.cs" />
     <Compile Include="Day07\TopologicalSorter.cs" />
+    <Compile Include="Day08\LicenseFile.cs" />
+    <Compile Include="Day08\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
