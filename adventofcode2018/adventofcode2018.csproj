@@ -49,6 +49,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Day01\FrequencyAnalyzer.cs" />
+    <Compile Include="Day01\Solver.cs" />
     <Compile Include="Day03\Area.cs" />
     <Compile Include="Day03\OverlapTracker.cs" />
     <Compile Include="Day03\Point.cs" />
