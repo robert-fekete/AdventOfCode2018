@@ -21,9 +21,9 @@ namespace adventofcode2018tests.Day06
                                     Select(p => int.Parse(p))).
                                 Select(parts => (parts.First(), parts.Skip(1).First()));
             var generator = new ImageGenerator(coordinates);
-            generator.SaveImage(@"C:\Users\Roberto\source\repos\adventofcode2018\adventofcode2018\06_big.png", 0);
-            generator.SaveImage(@"C:\Users\Roberto\source\repos\adventofcode2018\adventofcode2018\06_big1.png", 10);
-            generator.SaveImage(@"C:\Users\Roberto\source\repos\adventofcode2018\adventofcode2018\06_big2.png", 150);
+            generator.SaveImage(@"..\..\..\Day06_big.png", 0);
+            generator.SaveImage(@"..\..\..\Day06_big1.png", 10);
+            generator.SaveImage(@"..\..\..\Day06_big2.png", 150);
 
             var coordinatesSmall = @"1, 1
                                 1, 6
@@ -37,8 +37,8 @@ namespace adventofcode2018tests.Day06
                                     Select(p => int.Parse(p))).
                                 Select(parts => (parts.First(), parts.Skip(1).First()));
             var generatorSmall = new ImageGenerator(coordinatesSmall);
-            generatorSmall.SaveImage(@"C:\Users\Roberto\source\repos\adventofcode2018\adventofcode2018\06_small.png", 1);
-            generatorSmall.SaveImage(@"C:\Users\Roberto\source\repos\adventofcode2018\adventofcode2018\06_small2.png", 10);
+            generatorSmall.SaveImage(@"..\..\..\Day06_small.png", 1);
+            generatorSmall.SaveImage(@"..\..\..\Day06_small2.png", 10);
         }
 
         [TestMethod]
