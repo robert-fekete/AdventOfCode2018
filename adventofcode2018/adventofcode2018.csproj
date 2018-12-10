@@ -71,6 +71,10 @@
     <Compile Include="Day07\TopologicalSorter.cs" />
     <Compile Include="Day08\LicenseFile.cs" />
     <Compile Include="Day08\Solver.cs" />
+    <Compile Include="Day09\CircularDoubleLinkedList.cs" />
+    <Compile Include="Day09\MarblesGame.cs" />
+    <Compile Include="Day09\Node.cs" />
+    <Compile Include="Day09\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
