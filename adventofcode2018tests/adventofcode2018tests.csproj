@@ -69,6 +69,9 @@
     <Compile Include="Day09\MarblesGameTests.cs" />
     <Compile Include="Day09\SolverTests.cs" />
     <Compile Include="Day10\SolverTests.cs" />
+    <Compile Include="Day11\FuelGridTests.cs" />
+    <Compile Include="Day11\CostCalculatorTests.cs" />
+    <Compile Include="Day11\SolverTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
