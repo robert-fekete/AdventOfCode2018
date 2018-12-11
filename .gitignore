@@ -2,6 +2,8 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
+/ConsoleApp/obj
+/ConsoleApp/bin
 /adventofcode2018/obj
 /adventofcode2018/bin
 /adventofcode2018/.vs
@@ -11,3 +13,4 @@
 /adventofcode2018/TestResults
 *.png
 *.jpg
+/ConsoleApp/Program.cs

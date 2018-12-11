@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "adventofcode2018", "advento
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "adventofcode2018tests", "..\adventofcode2018tests\adventofcode2018tests.csproj", "{0D63AF09-E892-42F2-A669-D250AFD0D0A8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp", "..\ConsoleApp\ConsoleApp.csproj", "{21A270E7-39BF-4A91-9247-B9243431C4C5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -21,6 +23,10 @@ Global
 		{0D63AF09-E892-42F2-A669-D250AFD0D0A8}.Debug|x64.Build.0 = Debug|x64
 		{0D63AF09-E892-42F2-A669-D250AFD0D0A8}.Release|x64.ActiveCfg = Release|x64
 		{0D63AF09-E892-42F2-A669-D250AFD0D0A8}.Release|x64.Build.0 = Release|x64
+		{21A270E7-39BF-4A91-9247-B9243431C4C5}.Debug|x64.ActiveCfg = Debug|x64
+		{21A270E7-39BF-4A91-9247-B9243431C4C5}.Debug|x64.Build.0 = Debug|x64
+		{21A270E7-39BF-4A91-9247-B9243431C4C5}.Release|x64.ActiveCfg = Release|x64
+		{21A270E7-39BF-4A91-9247-B9243431C4C5}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
