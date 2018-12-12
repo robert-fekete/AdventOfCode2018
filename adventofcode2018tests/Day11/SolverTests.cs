@@ -30,5 +30,38 @@ namespace adventofcode2018tests.Day11
 
             Assert.AreEqual("20,34", result);
         }
+
+        [TestMethod]
+        public void TestSecondExample()
+        {
+            var input = @"18";
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Assert.AreEqual("90,269,16", result);
+        }
+
+        [TestMethod]
+        public void TestSecondExample2()
+        {
+            var input = @"42";
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Assert.AreEqual("232,251,12", result);
+        }
+
+        [TestMethod]
+        public void TestSecondInput()
+        {
+            var input = "6878";
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Assert.AreEqual("90,57,15", result);
+        }
     }
 }
