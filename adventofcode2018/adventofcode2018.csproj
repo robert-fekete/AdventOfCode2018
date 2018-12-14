@@ -90,6 +90,11 @@
     <Compile Include="Day12\Simulator.cs" />
     <Compile Include="Day12\Parser.cs" />
     <Compile Include="Day12\Solver.cs" />
+    <Compile Include="Day13\Cart.cs" />
+    <Compile Include="Day13\Map.cs" />
+    <Compile Include="Day13\MapParser.cs" />
+    <Compile Include="Day13\Node.cs" />
+    <Compile Include="Day13\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
