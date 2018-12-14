@@ -72,6 +72,8 @@
     <Compile Include="Day11\FuelGridTests.cs" />
     <Compile Include="Day11\CostCalculatorTests.cs" />
     <Compile Include="Day11\SolverTests.cs" />
+    <Compile Include="Day12\SolverTests.cs" />
+    <Compile Include="Day12\SimulatorTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -112,6 +114,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Day10\input.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Day12\example.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Day12\input.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

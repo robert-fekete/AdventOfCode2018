@@ -85,6 +85,11 @@
     <Compile Include="Day11\FuelGrid.cs" />
     <Compile Include="Day11\MaximumSubArray2D.cs" />
     <Compile Include="Day11\Solver.cs" />
+    <Compile Include="Day12\Pattern.cs" />
+    <Compile Include="Day12\PotCollection.cs" />
+    <Compile Include="Day12\Simulator.cs" />
+    <Compile Include="Day12\Parser.cs" />
+    <Compile Include="Day12\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
