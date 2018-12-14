@@ -75,6 +75,7 @@
     <Compile Include="Day12\SolverTests.cs" />
     <Compile Include="Day12\SimulatorTests.cs" />
     <Compile Include="Day13\SolverTests.cs" />
+    <Compile Include="Day14\SolverTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
