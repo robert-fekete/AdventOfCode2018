@@ -97,6 +97,16 @@
     <Compile Include="Day13\Solver.cs" />
     <Compile Include="Day14\RecipeBoard.cs" />
     <Compile Include="Day14\Solver.cs" />
+    <Compile Include="Day15\BitmapPrinter.cs" />
+    <Compile Include="Day15\Fight.cs" />
+    <Compile Include="Day15\Graphs\Graph.cs" />
+    <Compile Include="Day15\Graphs\Node.cs" />
+    <Compile Include="Day15\Graphs\ResultBuilder.cs" />
+    <Compile Include="Day15\MapParser.cs" />
+    <Compile Include="Day15\Solver.cs" />
+    <Compile Include="Day15\Unit.cs" />
+    <Compile Include="Day15\Graphs\ReadingOrderComparer.cs" />
+    <Compile Include="Day15\UnitComparer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
