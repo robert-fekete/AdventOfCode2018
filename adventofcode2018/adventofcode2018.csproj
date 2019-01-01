@@ -107,6 +107,28 @@
     <Compile Include="Day15\Unit.cs" />
     <Compile Include="Day15\Graphs\ReadingOrderComparer.cs" />
     <Compile Include="Day15\UnitComparer.cs" />
+    <Compile Include="Day16\Capture.cs" />
+    <Compile Include="Day16\CaptureParser.cs" />
+    <Compile Include="Day16\IInstruction.cs" />
+    <Compile Include="Day16\InstructionCollection.cs" />
+    <Compile Include="Day16\Instructions\AddImmediate.cs" />
+    <Compile Include="Day16\Instructions\AddRegister.cs" />
+    <Compile Include="Day16\Instructions\AssignmentImmediate.cs" />
+    <Compile Include="Day16\Instructions\AssignmentRegister.cs" />
+    <Compile Include="Day16\Instructions\BitwiseAndImmediate.cs" />
+    <Compile Include="Day16\Instructions\BitwiseAndRegister.cs" />
+    <Compile Include="Day16\Instructions\BitwiseOrImmediate.cs" />
+    <Compile Include="Day16\Instructions\BitwiseOrRegister.cs" />
+    <Compile Include="Day16\Instructions\EqualityImmediateRegister.cs" />
+    <Compile Include="Day16\Instructions\EqualityRegisterImmediate.cs" />
+    <Compile Include="Day16\Instructions\EqualityRegisterRegister.cs" />
+    <Compile Include="Day16\Instructions\GreaterThanImmediateRegister.cs" />
+    <Compile Include="Day16\Instructions\GreaterThanRegisterImmediate.cs" />
+    <Compile Include="Day16\Instructions\GreaterThanRegisterRegister.cs" />
+    <Compile Include="Day16\Instructions\MultiplyImmediate.cs" />
+    <Compile Include="Day16\Instructions\MultiplyRegister.cs" />
+    <Compile Include="Day16\Register.cs" />
+    <Compile Include="Day16\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
