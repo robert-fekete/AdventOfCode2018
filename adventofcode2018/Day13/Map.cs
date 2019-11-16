@@ -9,11 +9,11 @@ namespace adventofcode2018.Day13
         private readonly int width;
         private readonly int height;
         private int numberOfCarts;
-        private readonly Dictionary<(int, int), Node> nodes;
+        private readonly Dictionary<Coordinate, Node> nodes;
 
         private int tick = 0;
 
-        public Map(int width, int height, int numberOfCarts, Dictionary<(int, int), Node> nodes)
+        public Map(int width, int height, int numberOfCarts, Dictionary<Coordinate, Node> nodes)
         {
             this.width = width;
             this.height = height;
@@ -29,14 +29,15 @@ namespace adventofcode2018.Day13
                 {
                     for (int x = 0; x < width; x++)
                     {
-                        if (nodes.ContainsKey((x, y)))
+                        var key = new Coordinate(x, y);
+                        if (nodes.ContainsKey(key))
                         {
-                            if (nodes[(x, y)].HasCrash)
+                            if (nodes[key].HasCrash)
                             {
-                                return (x, y);
+                                return key.ToTuple();
                             }
 
-                            nodes[(x, y)].MoveCarts(tick);
+                            nodes[key].MoveCarts(tick);
                         }
                     }
                 }
@@ -47,29 +48,36 @@ namespace adventofcode2018.Day13
 
         public (int, int) PlayUntilLastCrash()
         {
-            while (true)
+            var validNodes = new List<Node>();
+            for (int y = 0; y < height; y++)
             {
-                for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
                 {
-                    for (int x = 0; x < width; x++)
+                    var key = new Coordinate(x, y);
+                    if (nodes.ContainsKey(key))
                     {
-                        if (nodes.ContainsKey((x, y)))
-                        {
-                            if (nodes[(x, y)].HasCrash)
-                            {
-                                numberOfCarts -= nodes[(x, y)].NumberOfCarts;
-                            }
-                            nodes[(x, y)].MoveCarts(tick);
-                        }
+                        validNodes.Add(nodes[key]);
                     }
                 }
+            }
 
-                foreach(var key in nodes.Keys)
-                {
-                    if (nodes[key].HasCrash)
+            while (true)
+            {
+                foreach(var node in validNodes)
+                { 
+                    if (node.HasCrash)
                     {
-                        numberOfCarts -= nodes[key].NumberOfCarts;
-                        nodes[key].RemoveCarts();
+                        numberOfCarts -= node.NumberOfCarts;
+                    }
+                    node.MoveCarts(tick);
+                }
+
+                foreach(var node in validNodes)
+                {
+                    if (node.HasCrash)
+                    {
+                        numberOfCarts -= node.NumberOfCarts;
+                        node.RemoveCarts();
                     }
                 }
 
@@ -78,7 +86,8 @@ namespace adventofcode2018.Day13
                 {
                     return nodes.Where(kvp => kvp.Value.NumberOfCarts == 1)
                         .Select(kvp => kvp.Key)
-                        .First();
+                        .First()
+                        .ToTuple();
                 }
             }
         }
@@ -89,9 +98,10 @@ namespace adventofcode2018.Day13
             {
                 for(int x = 0; x < width; x++)
                 {
-                    if (nodes.ContainsKey((x, y)))
+                    var key = new Coordinate(x, y);
+                    if (nodes.ContainsKey(key))
                     {
-                        nodes[(x, y)].Print();
+                        nodes[key].Print();
                     }
                     else
                     {

@@ -9,11 +9,11 @@ namespace adventofcode2018.Day13
         private readonly char[] CART_CHARS = new char[] { '^', '>', 'v', '<' };
 
         private string[] input;
-        private Dictionary<(int, int), Node> nodes;
+        private Dictionary<Coordinate, Node> nodes;
         
         public Map GetMap(IEnumerable<string> inputEnum)
         {
-            nodes = new Dictionary<(int, int), Node>();
+            nodes = new Dictionary<Coordinate, Node>();
 
             input = inputEnum.ToArray();
 
@@ -69,8 +69,8 @@ namespace adventofcode2018.Day13
 
         private void AddCart(int y, int x, char cart)
         {
-            var hasTopNode = nodes.ContainsKey((x, y - 1)) && nodes[(x, y - 1)].CanAddBottomNeighbor();
-            var hasLeftNode = nodes.ContainsKey((x - 1, y)) && nodes[(x - 1, y)].CanAddRightNeighbor();
+            var hasTopNode = nodes.ContainsKey(new Coordinate(x, y - 1)) && nodes[new Coordinate(x, y - 1)].CanAddBottomNeighbor();
+            var hasLeftNode = nodes.ContainsKey(new Coordinate(x - 1, y)) && nodes[new Coordinate(x - 1, y)].CanAddRightNeighbor();
             if (hasTopNode && hasLeftNode)
             {
                 AddCrossing(y, x);
@@ -89,40 +89,40 @@ namespace adventofcode2018.Day13
             }
 
             var direction = new Cart(Array.IndexOf(CART_CHARS, cart));
-            nodes[(x, y)].AddCart(direction);
+            nodes[new Coordinate(x, y)].AddCart(direction);
         }
 
         private void AddVerticalTunnel(int y, int x)
         {
             var node = new Node(x, y, '|');
-            nodes[(x, y)] = node;
+            nodes[new Coordinate(x, y)] = node;
 
-            var neighbor = nodes[(x, y - 1)];
+            var neighbor = nodes[new Coordinate(x, y - 1)];
             neighbor.AddBottomNeighbor(node);
         }
 
         private void AddHorizontalTunnel(int y, int x)
         {
             var node = new Node(x, y, '-');
-            nodes[(x, y)] = node;
+            nodes[new Coordinate(x, y)] = node;
 
-            var neighbor = nodes[(x - 1, y)];
+            var neighbor = nodes[new Coordinate(x - 1, y)];
             neighbor.AddRightNeighbor(node);
         }
 
         private void AddRightTurn(int y, int x)
         {
             var node = new Node(x, y, '/');
-            nodes[(x, y)] = node;
+            nodes[new Coordinate(x, y)] = node;
 
-            if (nodes.ContainsKey((x, y - 1)))
+            if (nodes.ContainsKey(new Coordinate(x, y - 1)))
             {
-                var top = nodes[(x, y - 1)];
+                var top = nodes[new Coordinate(x, y - 1)];
                 top.AddBottomNeighbor(node);
             }
-            if (nodes.ContainsKey((x - 1, y)))
+            if (nodes.ContainsKey(new Coordinate(x - 1, y)))
             {
-                var left = nodes[(x - 1, y)];
+                var left = nodes[new Coordinate(x - 1, y)];
                 left.AddRightNeighbor(node);
             }
         }
@@ -130,16 +130,16 @@ namespace adventofcode2018.Day13
         private void AddLeftTurn(int y, int x)
         {
             var node = new Node(x, y, '\\');
-            nodes[(x, y)] = node;
+            nodes[new Coordinate(x, y)] = node;
 
-            if (nodes.ContainsKey((x, y - 1)))
+            if (nodes.ContainsKey(new Coordinate(x, y - 1)))
             {
-                var top = nodes[(x, y - 1)];
+                var top = nodes[new Coordinate(x, y - 1)];
                 top.AddBottomNeighbor(node);
             }
-            if (nodes.ContainsKey((x - 1, y)))
+            if (nodes.ContainsKey(new Coordinate(x - 1, y)))
             {
-                var left = nodes[(x - 1, y)];
+                var left = nodes[new Coordinate(x - 1, y)];
                 left.AddRightNeighbor(node);
             }
         }
@@ -147,11 +147,11 @@ namespace adventofcode2018.Day13
         private void AddCrossing(int y, int x)
         {
             var node = new Node(x, y, '+');
-            nodes[(x, y)] = node;
+            nodes[new Coordinate(x, y)] = node;
 
-            var top = nodes[(x, y - 1)];
+            var top = nodes[new Coordinate(x, y - 1)];
             top.AddBottomNeighbor(node);
-            var left = nodes[(x - 1, y)];
+            var left = nodes[new Coordinate(x - 1, y)];
             left.AddRightNeighbor(node);
         }
     }

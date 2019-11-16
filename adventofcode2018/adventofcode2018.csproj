@@ -95,6 +95,7 @@
     <Compile Include="Day12\Parser.cs" />
     <Compile Include="Day12\Solver.cs" />
     <Compile Include="Day13\Cart.cs" />
+    <Compile Include="Day13\Coordinate.cs" />
     <Compile Include="Day13\Map.cs" />
     <Compile Include="Day13\MapParser.cs" />
     <Compile Include="Day13\Node.cs" />
@@ -143,6 +144,12 @@
     <Compile Include="Day17\Solver.cs" />
     <Compile Include="Day17\Water.cs" />
     <Compile Include="Day17\WaterReservoir.cs" />
+    <Compile Include="Day18\Acre.cs" />
+    <Compile Include="Day18\AcreFactory.cs" />
+    <Compile Include="Day18\Checksum.cs" />
+    <Compile Include="Day18\Field.cs" />
+    <Compile Include="Day18\Simulator.cs" />
+    <Compile Include="Day18\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />

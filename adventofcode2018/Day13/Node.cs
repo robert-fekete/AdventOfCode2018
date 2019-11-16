@@ -11,7 +11,9 @@ namespace adventofcode2018.Day13
         private readonly int x;
         private readonly int y;
         private readonly char type;
+        private int num = 0;
 
+        private readonly List<Cart> cartsToRemove = new List<Cart>();
         private readonly List<Cart> carts = new List<Cart>();
         private Node top;
         private Node right;
@@ -25,8 +27,14 @@ namespace adventofcode2018.Day13
             this.type = type;
         }
 
-        public bool HasCrash => carts.Count > 1;
-        public int NumberOfCarts => carts.Count;
+        public bool HasCrash => NumberOfCarts > 1;
+        public int NumberOfCarts
+        {
+            get
+            {
+                return num;
+            }
+        }
 
         internal void AddBottomNeighbor(Node node)
         {
@@ -75,24 +83,25 @@ namespace adventofcode2018.Day13
         internal void AddCart(Cart cartDirection)
         {
             carts.Add(cartDirection);
+            num++;
         }
 
         internal void MoveCarts(int tick)
         {
             RemoveCarts();
 
-            var toRemove = new List<Cart>();
+            cartsToRemove.Clear();
             foreach(var cart in carts)
             {
                 if (cart.CanMove(tick))
                 {
-                    var newDirection = cart.GetNewDirection(type, tick);
-                    MoveCart(newDirection);
-                    toRemove.Add(cart);
+                    cart.SetNewDirection(type, tick);
+                    MoveCart(cart);
+                    cartsToRemove.Add(cart);
                 }
             }
 
-            foreach(var cart in toRemove)
+            foreach(var cart in cartsToRemove)
             {
                 carts.Remove(cart);
             }
@@ -100,15 +109,17 @@ namespace adventofcode2018.Day13
 
         internal void RemoveCarts()
         {
-            if (carts.Count > 1)
+            if (HasCrash)
             {
                 carts.Clear();
+                num = 0;
                 return;
             }
         }
 
         private void MoveCart(Cart direction)
         {
+            num--;
             if (direction.RawValue == 0)
             {
                 top.AddCart(direction);

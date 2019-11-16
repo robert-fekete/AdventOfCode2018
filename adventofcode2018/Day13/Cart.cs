@@ -5,8 +5,8 @@ namespace adventofcode2018.Day13
     internal class Cart
     {
         private readonly int[] turns = { 3, 0, 1 };
-        private readonly int rawDirection;
-        private readonly int turnIndex; // 1 - left, 2 - straigt, 3 - right
+        private int rawDirection;
+        private int turnIndex; // 1 - left, 2 - straigt, 3 - right
         private int lastMove;
 
         public Cart(int rawDirection)
@@ -14,6 +14,12 @@ namespace adventofcode2018.Day13
         { }
 
         public Cart(int rawDirection, int nextTurn, int lastMove)
+        {
+            this.rawDirection = rawDirection;
+            this.turnIndex = nextTurn % 3;
+            this.lastMove = lastMove;
+        }
+        public void ResetProperties(int rawDirection, int nextTurn, int lastMove)
         {
             this.rawDirection = rawDirection;
             this.turnIndex = nextTurn % 3;
@@ -27,34 +33,34 @@ namespace adventofcode2018.Day13
             return tick > lastMove;
         }
 
-        public Cart GetNewDirection(char turnType, int tick)
+        public void SetNewDirection(char turnType, int tick)
         {
             if (turnType == '-' || turnType == '|')
             {
-                return new Cart(rawDirection, turnIndex, tick);
+                ResetProperties(rawDirection, turnIndex, tick);
             }
             else if (turnType == '+')
             {
                 var newRawDirection = (rawDirection + turns[turnIndex]) % 4;
-                return new Cart(newRawDirection, turnIndex + 1, tick);
+                ResetProperties(newRawDirection, turnIndex + 1, tick);
             }
             else if (turnType == '/')
             {
                 if (rawDirection == 0)
                 {
-                    return new Cart(1, turnIndex, tick);
+                    ResetProperties(1, turnIndex, tick);
                 }
                 else if (rawDirection == 1)
                 {
-                    return new Cart(0, turnIndex, tick);
+                    ResetProperties(0, turnIndex, tick);
                 }
                 else if (rawDirection == 2)
                 {
-                    return new Cart(3, turnIndex, tick);
+                    ResetProperties(3, turnIndex, tick);
                 }
                 else if (rawDirection == 3)
                 {
-                    return new Cart(2, turnIndex, tick);
+                    ResetProperties(2, turnIndex, tick);
                 }
                 else
                 {
@@ -65,19 +71,19 @@ namespace adventofcode2018.Day13
             {
                 if (rawDirection == 0)
                 {
-                    return new Cart(3, turnIndex, tick);
+                    ResetProperties(3, turnIndex, tick);
                 }
                 else if (rawDirection == 1)
                 {
-                    return new Cart(2, turnIndex, tick);
+                    ResetProperties(2, turnIndex, tick);
                 }
                 else if (rawDirection == 2)
                 {
-                    return new Cart(1, turnIndex, tick);
+                    ResetProperties(1, turnIndex, tick);
                 }
                 else if (rawDirection == 3)
                 {
-                    return new Cart(0, turnIndex, tick);
+                    ResetProperties(0, turnIndex, tick);
                 }
                 else
                 {
