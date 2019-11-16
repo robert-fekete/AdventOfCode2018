@@ -134,6 +134,15 @@
     <Compile Include="Day16\Processor.cs" />
     <Compile Include="Day16\Register.cs" />
     <Compile Include="Day16\Solver.cs" />
+    <Compile Include="Day17\Cave.cs" />
+    <Compile Include="Day17\CompositeObstacle.cs" />
+    <Compile Include="Day17\Range.cs" />
+    <Compile Include="Day17\IObstacle.cs" />
+    <Compile Include="Day17\Position.cs" />
+    <Compile Include="Day17\Simulator.cs" />
+    <Compile Include="Day17\Solver.cs" />
+    <Compile Include="Day17\Water.cs" />
+    <Compile Include="Day17\WaterReservoir.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
