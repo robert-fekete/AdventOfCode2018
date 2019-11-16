@@ -59,6 +59,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Day01\SolverTests.cs" />
+    <Compile Include="Day02\SolverTests.cs" />
     <Compile Include="Day03\SolverTests.cs" />
     <Compile Include="Day03\AreaTests.cs" />
     <Compile Include="Day04\SolverTests.cs" />
@@ -98,6 +99,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Day01\input.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Day02\input.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Day03\input.txt">
