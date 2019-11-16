@@ -56,7 +56,6 @@ namespace adventofcode2018tests.Day13
         }
 
         [TestMethod]
-        [Ignore]
         [DeploymentItem("Day13\\input.txt", "Day13")]
         public void TestSecondInput()
         {
