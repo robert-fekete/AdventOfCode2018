@@ -7,7 +7,6 @@ namespace adventofcode2018.Day16
     {
         private readonly Register before;
         private readonly Register after;
-        private readonly int opcode;
         private readonly int a;
         private readonly int b;
         private readonly int c;
@@ -16,16 +15,23 @@ namespace adventofcode2018.Day16
         {
             this.before = before;
             this.after = after;
-            this.opcode = opcode;
+            Opcode = opcode;
             this.a = a;
             this.b = b;
             this.c = c;
         }
 
+        public int Opcode { get; }
+
         public IEnumerable<IInstruction> GetMatchingInstructions(IEnumerable<IInstruction> instructions)
         {
-            var matcing = instructions.Where(i => i.Execute(before, a, b, c) == after);
+            var matcing = instructions.Where(IsMatch);
             return matcing;
+        }
+
+        public bool IsMatch(IInstruction instruction)
+        {
+            return instruction.Execute(before, a, b, c) == after;
         }
     }
 }

@@ -56,5 +56,17 @@ namespace adventofcode2018tests.Day16
 
             Assert.AreEqual(605, result);
         }
+
+        [TestMethod]
+        [DeploymentItem("Day16\\input.txt", "Day16")]
+        public void TestSecondInput()
+        {
+            var input = File.ReadAllLines("Day16\\input.txt");
+
+            var solver = new Solver();
+            var result = solver.Second(input);
+
+            Assert.AreEqual(653, result);
+        }
     }
 }

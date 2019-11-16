@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>adventofcode2018</RootNamespace>
     <AssemblyName>adventofcode2018</AssemblyName>
-    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -127,6 +128,7 @@
     <Compile Include="Day16\Instructions\GreaterThanRegisterRegister.cs" />
     <Compile Include="Day16\Instructions\MultiplyImmediate.cs" />
     <Compile Include="Day16\Instructions\MultiplyRegister.cs" />
+    <Compile Include="Day16\Processor.cs" />
     <Compile Include="Day16\Register.cs" />
     <Compile Include="Day16\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
