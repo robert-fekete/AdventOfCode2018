@@ -2,13 +2,9 @@
 {
     internal class AssignmentRegister : IInstruction
     {
-        public Register Execute(Register initialRegister, int a, int b, int c)
+        public void Execute(Register register, int a, int b, int c)
         {
-            var register = new Register(initialRegister);
-
             register.SetValue(c, register.GetValue(a));
-
-            return register;
         }
     }
 }

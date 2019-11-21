@@ -2,14 +2,10 @@
 {
     internal class GreaterThanRegisterImmediate : IInstruction
     {
-        public Register Execute(Register initialRegister, int a, int b, int c)
+        public void Execute(Register register, int a, int b, int c)
         {
-            var register = new Register(initialRegister);
-
             var result = register.GetValue(a) > b ? 1 : 0;
             register.SetValue(c, result);
-
-            return register;
         }
     }
 }

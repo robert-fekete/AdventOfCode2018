@@ -1,48 +1,42 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace adventofcode2018.Day16
 {
     internal class Processor
     {
-        private readonly Dictionary<int, IInstruction> instructions;
+        private readonly InstructionCollection instructions;
 
-        public Processor(Dictionary<int, IInstruction> instructions)
+        public Processor(InstructionCollection instructions)
         {
             this.instructions = instructions;
         }
 
-        public Register Execute(IEnumerable<string> input)
+        public Register Execute(IEnumerable<(string, int, int, int)> program)
         {
-            var lines = input.ToList();
-            var index = FindStartingIndex(lines);
+            return Execute(program, new InstructionPointer(), new Register(0, 0, 0, 0), null, null);
+        }
 
-            var registry = new Register(0, 0, 0, 0);
-            for (var i = index; i < lines.Count; i++)
+        public Register Execute(IEnumerable<(string, int, int, int)> input,
+                                 InstructionPointer ip,
+                                 Register registry,
+                                 Action preInstruction,
+                                 Action postInstruction)
+        {
+            var program = input.ToArray();
+            while (ip.Value < program.Length && ip.Value >= 0)
             {
-                var parts = lines[i].Split(' ');
-                var opcode = int.Parse(parts[0]);
-                var a = int.Parse(parts[1]);
-                var b = int.Parse(parts[2]);
-                var c = int.Parse(parts[3]);
+                (var opcode, int a, int b, int c) = program[ip.Value];
 
-                registry = instructions[opcode].Execute(registry, a, b, c);
+                preInstruction?.Invoke();
+                instructions[opcode].Execute(registry, a, b, c);
+                postInstruction?.Invoke();
+
+                ip.Value++;
             }
 
             return registry;
-        }
-
-        private int FindStartingIndex(List<string> lines)
-        {
-            var index = 0;
-            while (lines[index].StartsWith("Before"))
-            {
-                index += 4;
-            }
-
-            index++;
-            index++;
-            return index;
         }
     }
 }

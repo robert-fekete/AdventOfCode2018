@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using adventofcode2018.Day16.Instructions;
 
@@ -6,32 +7,37 @@ namespace adventofcode2018.Day16
 {
     internal class InstructionCollection
     {
-        private readonly IInstruction[] instructions = new IInstruction[]
+        private readonly Dictionary<string, IInstruction> instructions = new Dictionary<string, IInstruction>()
         {
-            new AddRegister(),
-            new AddImmediate(),
-            new MultiplyRegister(),
-            new MultiplyImmediate(),
-            new BitwiseAndRegister(),
-            new BitwiseAndImmediate(),
-            new BitwiseOrRegister(),
-            new BitwiseOrImmediate(),
-            new AssignmentRegister(),
-            new AssignmentImmediate(),
-            new GreaterThanImmediateRegister(),
-            new GreaterThanRegisterImmediate(),
-            new GreaterThanRegisterRegister(),
-            new EqualityImmediateRegister(),
-            new EqualityRegisterImmediate(),
-            new EqualityRegisterRegister()
+            { "addr", new AddRegister() },
+            { "addi", new AddImmediate() },
+            { "mulr", new MultiplyRegister() },
+            { "muli", new MultiplyImmediate() },
+            { "banr", new BitwiseAndRegister() },
+            { "bani", new BitwiseAndImmediate() },
+            { "borr", new BitwiseOrRegister() },
+            { "bori", new BitwiseOrImmediate() },
+            { "setr", new AssignmentRegister() },
+            { "seti", new AssignmentImmediate() },
+            { "gtir", new GreaterThanImmediateRegister() },
+            { "gtri", new GreaterThanRegisterImmediate() },
+            { "gtrr", new GreaterThanRegisterRegister() },
+            { "eqir", new EqualityImmediateRegister() },
+            { "eqri", new EqualityRegisterImmediate() },
+            { "eqrr", new EqualityRegisterRegister() }
         };
+
+        public IInstruction this[string key]
+        {
+            get => instructions[key];
+        }
 
         public int CountInstructionsAboveMatchTreshold(IEnumerable<Capture> captures, int threshold)
         {
-            return captures.Where(c => c.GetMatchingInstructions(instructions).Count() >= threshold).Count();
+            return captures.Where(c => c.GetMatchingInstructions(instructions.Values).Count() >= threshold).Count();
         }
 
-        public Dictionary<int, IInstruction> GetInstructionMapping(IEnumerable<Capture> captures)
+        public Dictionary<int, string> GetInstructionMapping(IEnumerable<Capture> captures)
         {
             var mapping = GetInitialMapping();
 
@@ -72,15 +78,20 @@ namespace adventofcode2018.Day16
                 }
             }
 
-            return mapping.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.First());
+            var result = new Dictionary<int, string>();
+            foreach(var kvp in mapping)
+            {
+                result[kvp.Key] = instructions.First(kvp2 => kvp2.Value == kvp.Value.First()).Key;
+            }
+            return result;
         }
 
         private Dictionary<int, List<IInstruction>> GetInitialMapping()
         {
             var mapping = new Dictionary<int, List<IInstruction>>();
-            for (int i = 0; i < instructions.Length; i++)
+            for (int i = 0; i < instructions.Count; i++)
             {
-                mapping[i] = instructions.ToList();
+                mapping[i] = instructions.Values.ToList();
             }
 
             return mapping;

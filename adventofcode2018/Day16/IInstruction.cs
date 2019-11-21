@@ -2,6 +2,6 @@
 {
     internal interface IInstruction
     {
-        Register Execute(Register initialRegister, int a, int b, int c);
+        void Execute(Register register, int a, int b, int c);
     }
 }

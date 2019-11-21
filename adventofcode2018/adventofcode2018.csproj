@@ -116,6 +116,7 @@
     <Compile Include="Day16\CaptureParser.cs" />
     <Compile Include="Day16\IInstruction.cs" />
     <Compile Include="Day16\InstructionCollection.cs" />
+    <Compile Include="Day16\InstructionPointer.cs" />
     <Compile Include="Day16\Instructions\AddImmediate.cs" />
     <Compile Include="Day16\Instructions\AddRegister.cs" />
     <Compile Include="Day16\Instructions\AssignmentImmediate.cs" />
@@ -133,6 +134,7 @@
     <Compile Include="Day16\Instructions\MultiplyImmediate.cs" />
     <Compile Include="Day16\Instructions\MultiplyRegister.cs" />
     <Compile Include="Day16\Processor.cs" />
+    <Compile Include="Day16\ProgramParser.cs" />
     <Compile Include="Day16\Register.cs" />
     <Compile Include="Day16\Solver.cs" />
     <Compile Include="Day17\Cave.cs" />

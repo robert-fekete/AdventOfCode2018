@@ -17,18 +17,18 @@ namespace adventofcode2018.Day16
             return result;
         }
 
-        internal int Second(IEnumerable<string> input)
+        internal long Second(IEnumerable<string> input)
         {
             var parser = new CaptureParser();
             var captures = parser.GetCaptures(input);
             var instructions = new InstructionCollection();
-
             var mapping = instructions.GetInstructionMapping(captures);
 
-            var processor = new Processor(mapping);
-            var registrty = processor.Execute(input);
+            var program = ProgramParser.ParseOpcodeProgram(input, mapping);
+            var processor = new Processor(instructions);
+            var registry = processor.Execute(program);
 
-            return registrty.GetValue(0);
+            return registry.GetValue(0);
         }
     }
 }

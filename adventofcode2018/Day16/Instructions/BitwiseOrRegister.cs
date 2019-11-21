@@ -2,14 +2,10 @@
 {
     internal class BitwiseOrRegister : IInstruction
     {
-        public Register Execute(Register initialRegister, int a, int b, int c)
+        public void Execute(Register register, int a, int b, int c)
         {
-            var register = new Register(initialRegister);
-
             var result = register.GetValue(a) | register.GetValue(b);
             register.SetValue(c, result);
-
-            return register;
         }
     }
 }

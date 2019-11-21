@@ -1,32 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace adventofcode2018.Day16
 {
-    internal class Register : IEquatable<Register>
+#pragma warning disable CS0660 // Type defines operator == or operator != but does not override Object.Equals(object o)
+#pragma warning disable CS0661 // Type defines operator == or operator != but does not override Object.GetHashCode()
+    internal class Register
+#pragma warning restore CS0661 // Type defines operator == or operator != but does not override Object.GetHashCode()
+#pragma warning restore CS0660 // Type defines operator == or operator != but does not override Object.Equals(object o)
     {
-        private const int LENGTH = 4;
-        private readonly int[] values = new int[LENGTH];
+        private readonly long[] values;
 
-        public Register(int a, int b, int c, int d)
+        public Register(params long[] values)
         {
-            values[0] = a;
-            values[1] = b;
-            values[2] = c;
-            values[3] = d;
+            this.values = values.ToArray();
         }
 
-        public Register(Register other)
+        internal Register Clone()
         {
-            for(int i = 0; i < LENGTH; i++)
-            {
-                values[i] = other.values[i];
-            }
+            return new Register(values);
         }
 
-        internal int GetValue(int index)
+        public int Length => values.Length;
+
+        public long GetValue(int index)
         {
-            if (index < 0 || index >= LENGTH)
+            if (index < 0 || index >= Length)
             {
                 throw new ArgumentOutOfRangeException(nameof(index), $"Value {index}");
             }
@@ -34,9 +34,9 @@ namespace adventofcode2018.Day16
             return values[index];
         }
 
-        internal void SetValue(int index, int value)
+        public void SetValue(int index, long value)
         {
-            if (index < 0 || index >= LENGTH)
+            if (index < 0 || index >= Length)
             {
                 throw new ArgumentOutOfRangeException(nameof(index), $"Value {index}");
             }
@@ -46,9 +46,9 @@ namespace adventofcode2018.Day16
 
         public static bool operator ==(Register a, Register b)
         {
-            for (int i = 0; i < LENGTH; i++)
+            for (int i = 0; i < a.Length; i++)
             {
-                if (a.values[i] != b.values[i])
+                if (a.GetValue(i) != b.values[i])
                 {
                     return false;
                 }
@@ -60,22 +60,6 @@ namespace adventofcode2018.Day16
         public static bool operator !=(Register a, Register b)
         {
             return !(a == b);
-        }
-
-        public override bool Equals(object obj)
-        {
-            return Equals(obj as Register);
-        }
-
-        public bool Equals(Register other)
-        {
-            return other != null &&
-                   other == this;
-        }
-
-        public override int GetHashCode()
-        {
-            return 1649527923 + EqualityComparer<int[]>.Default.GetHashCode(values);
         }
     }
 }

@@ -31,7 +31,9 @@ namespace adventofcode2018.Day16
 
         public bool IsMatch(IInstruction instruction)
         {
-            return instruction.Execute(before, a, b, c) == after;
+            var temp = before.Clone();
+            instruction.Execute(temp, a, b, c);
+            return temp == after;
         }
     }
 }
