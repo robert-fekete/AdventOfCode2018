@@ -152,6 +152,7 @@
     <Compile Include="Day18\Field.cs" />
     <Compile Include="Day18\Simulator.cs" />
     <Compile Include="Day18\Solver.cs" />
+    <Compile Include="Day19\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
