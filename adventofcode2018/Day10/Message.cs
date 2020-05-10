@@ -42,7 +42,7 @@ namespace adventofcode2018.Day10
             var height = MaxY - MinY + 1;
             var bitmap = new Bitmap(width, height);
 
-            foreach(var light in lights)
+            foreach (var light in lights)
             {
                 var x = light.X - MinX;
                 var y = light.Y - MinY;
