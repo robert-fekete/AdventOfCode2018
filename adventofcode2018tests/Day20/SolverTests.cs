@@ -57,17 +57,6 @@ namespace adventofcode2018tests.Day20
         [TestMethod]
         public void TestFirstExample5()
         {
-            var input = @"^ESSWWN(E|NNENN(EESS(WNSE|)SSS|WWWSSSSE(SW|NNNE)S)S)S$";
-
-            var solver = new Solver();
-            var result = solver.First(input);
-
-            Assert.AreEqual(26, result);
-        }
-
-        [TestMethod]
-        public void TestFirstExample6()
-        {
             var input = @"^ENNWSWW(NEWS|)SSSEEN(WNSE|)EE(SWEN|)NNN$";
 
             var solver = new Solver();
@@ -97,7 +86,7 @@ namespace adventofcode2018tests.Day20
             var solver = new Solver();
             var result = solver.Second(input);
 
-            Assert.AreEqual(22302144, result);
+            Assert.AreEqual(8784, result);
         }
     }
 }
