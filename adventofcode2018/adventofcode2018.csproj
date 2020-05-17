@@ -158,10 +158,9 @@
     <Compile Include="Day20\Graph.cs" />
     <Compile Include="Day20\GraphBuilder.cs" />
     <Compile Include="Day20\Solver.cs" />
+    <Compile Include="Day21\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Day21\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
