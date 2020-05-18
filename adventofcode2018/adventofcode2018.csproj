@@ -159,6 +159,13 @@
     <Compile Include="Day20\GraphBuilder.cs" />
     <Compile Include="Day20\Solver.cs" />
     <Compile Include="Day21\Solver.cs" />
+    <Compile Include="Day22\Cave.cs" />
+    <Compile Include="Day22\Heap.cs" />
+    <Compile Include="Day22\Region.cs" />
+    <Compile Include="Day22\RegionFactory.cs" />
+    <Compile Include="Day22\Solver.cs" />
+    <Compile Include="Day22\Tools.cs" />
+    <Compile Include="Day22\ToolSet.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
