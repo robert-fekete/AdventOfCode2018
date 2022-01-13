@@ -166,8 +166,11 @@
     <Compile Include="Day22\Solver.cs" />
     <Compile Include="Day22\Tools.cs" />
     <Compile Include="Day22\ToolSet.cs" />
+    <Compile Include="Day23\Nanobot.cs" />
+    <Compile Include="Day23\Parser.cs" />
+    <Compile Include="Day23\Solver.cs" />
+    <Compile Include="Day23\Octahedron.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
