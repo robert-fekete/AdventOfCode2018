@@ -32,10 +32,5 @@ namespace adventofcode2018.Day25
 
             return constillations;
         }
-
-        public int Second(IEnumerable<string> input)
-        {
-            throw new NotImplementedException();
-        }
     }
 }
