@@ -170,6 +170,11 @@
     <Compile Include="Day23\Parser.cs" />
     <Compile Include="Day23\Solver.cs" />
     <Compile Include="Day23\Octahedron.cs" />
+    <Compile Include="Day24\Army.cs" />
+    <Compile Include="Day24\Battle.cs" />
+    <Compile Include="Day24\Group.cs" />
+    <Compile Include="Day24\Parser.cs" />
+    <Compile Include="Day24\Solver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
